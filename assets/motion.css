@@ -1,0 +1,118 @@
+/* 모션 전용 스타일. 움직임은 transform, opacity, clip-path, stroke-dashoffset만 쓴다.
+   움직임을 줄이는 설정에서는 style.css의 전역 규칙이 애니메이션을 끄고, JS가 붙이는 클래스도 생기지 않는다. */
+
+/* ------------------------------------------------------------ 첫 화면 */
+.js-motion .display > span { animation: rise .9s var(--ease) both; }
+.js-motion .display > span + span { animation-delay: .15s; }
+.js-motion .hl::after { animation: sweep .6s var(--ease) .85s both; }
+.js-motion .hero > .band { animation: sweep .8s var(--ease) both; transform-origin: left; }
+.js-motion .plate-stage img { animation: paint 1.2s var(--ease) .5s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(.35em); } }
+@keyframes sweep { from { transform: scaleX(0); } }
+@keyframes paint { from { clip-path: inset(0 100% 0 0); } }
+
+/* ------------------------------------------------------------ 떠오르기 */
+.js-reveal [data-reveal] {
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .7s var(--ease) var(--stagger, 0ms), transform .7s var(--ease) var(--stagger, 0ms);
+}
+.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* 섹션 머리: 검은 선이 왼쪽에서 그어지고, 노란 표시가 뒤따른다 */
+.js-reveal .sec-h[data-reveal]::after { transition: transform 1.1s var(--ease) calc(var(--stagger, 0ms) + .15s); }
+.js-reveal .sec-h[data-reveal]:not(.is-in)::after { transform: scaleX(0); }
+.js-reveal .sec-h[data-reveal]::before { transition: transform .5s var(--ease) calc(var(--stagger, 0ms) + .75s); }
+.js-reveal .sec-h[data-reveal]:not(.is-in)::before { transform: scaleX(0); }
+
+/* 해 온 일 칸: 칸 번호, 하는 일, 근거 순서로 */
+.js-reveal .bay[data-reveal] .bay-why { transition: opacity .5s var(--ease) calc(var(--stagger, 0ms) + .35s); }
+.js-reveal .bay[data-reveal]:not(.is-in) .bay-why { opacity: 0; }
+
+/* 경력 칸: 노란 칸선이 위에서 아래로 그어진다 */
+.js-reveal .stall[data-reveal] { transition-duration: .6s; }
+
+/* 점검 칸: 한 칸씩 찍힌다 */
+.js-reveal .cells[data-reveal] .cells-grid i {
+  transition: opacity .2s ease, transform .35s var(--ease-stamp);
+  transition-delay: calc(var(--i, 0) * 12ms + .25s);
+}
+.js-reveal .cells[data-reveal]:not(.is-in) .cells-grid i { opacity: 0; transform: scale(.2); }
+
+/* 기록 찾기: 이전 줄은 하나씩 훑고, 이후는 바로 찾는다 */
+.js-reveal .rec[data-reveal] .seek-rows:not(.is-after) i { transition: opacity .2s ease; transition-delay: calc(var(--k, 0) * 140ms + .3s); }
+.js-reveal .rec[data-reveal]:not(.is-in) .seek-rows i { opacity: 0; }
+.js-reveal .rec[data-reveal] .seek-rows.is-after i { transition: opacity .3s ease 1.4s, transform .45s var(--ease-stamp) 1.4s; }
+.js-reveal .rec[data-reveal]:not(.is-in) .seek-rows.is-after i { transform: scaleX(.2); }
+
+/* 매일 같은 항목: 하루씩 찍힌다 */
+.js-reveal .rec[data-reveal] .days i { transition: opacity .2s ease, transform .3s var(--ease-stamp); transition-delay: calc(var(--k, 0) * 60ms + .3s); }
+.js-reveal .rec[data-reveal]:not(.is-in) .days i { opacity: 0; transform: scale(.3); }
+
+/* ------------------------------------------------------------ 읽은 만큼 그어지는 노란 선 (스크롤 연동을 지원하는 브라우저만) */
+@supports (animation-timeline: scroll()) {
+  .bar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+    background: var(--yellow); transform-origin: left; transform: scaleX(0);
+    animation: read-progress linear both; animation-timeline: scroll(root);
+  }
+  @keyframes read-progress { to { transform: scaleX(1); } }
+}
+
+/* ------------------------------------------------------------ 입구에서 칸으로: 스크롤 장면 */
+.scrolly {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+.scrolly-steps { list-style: none; margin: 0; padding: 0; }
+.step { min-height: 70vh; display: flex; align-items: center; }
+.step p { max-width: 26rem; font-size: 1.02rem; line-height: 1.85; color: var(--on-ink-2); opacity: .5; transition: opacity .4s var(--ease), color .4s var(--ease); }
+.step.is-active p { opacity: 1; color: var(--on-ink); }
+.step .mono { display: block; margin-bottom: .5rem; font-size: .75rem; color: var(--yellow); }
+.scrolly-pin { position: sticky; top: calc(var(--bar-h) + 8vh); align-self: start; }
+.scrolly-stage {
+  aspect-ratio: 960 / 560; max-height: calc(100vh - var(--bar-h) - 3rem);
+  border: 1px solid var(--on-ink-line);
+}
+.scrolly-caption { display: none; }
+
+.sv { display: block; width: 100%; height: 100%; }
+.sv text { fill: var(--on-ink); }
+.sv-label { font: 700 var(--label) var(--sans); }
+.sv-k { font-family: var(--mono); font-weight: 500; fill: var(--yellow); }
+.sv .sv-mono { font: 400 var(--mono-size) var(--mono); letter-spacing: .04em; fill: var(--on-ink-2); }
+.sv-line { fill: none; stroke: rgba(244, 243, 239, .4); stroke-width: 1; }
+.sv-line.is-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sv-stall { fill: var(--yellow); }
+.sv-gate { fill: rgba(244, 243, 239, .04); stroke: rgba(244, 243, 239, .55); stroke-width: 1; transition: fill .25s, stroke .25s; }
+.sv-gate.is-busy { fill: rgba(254, 229, 0, .14); stroke: var(--yellow); }
+.sv-sheet { fill: none; stroke: rgba(244, 243, 239, .5); }
+.sv-row { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.sv-row.is-a { fill: var(--on-ink); }
+.sv-row.is-b { fill: var(--yellow); }
+.sv-legend rect { fill: var(--on-ink-2); }
+.it rect { fill: var(--on-ink); transition: fill .3s var(--ease); }
+.it[data-state="raw"] rect { fill: rgba(244, 243, 239, .4); }
+.it[data-state="ok"] rect { fill: var(--on-ink); }
+.it[data-state="miss"] .it-h { fill: var(--yellow); }
+.it[data-state="miss"] .it-l { fill: none; stroke: var(--yellow); stroke-width: 1.2; }
+
+/* 좁은 화면: 장면과 자막 칸을 화면에 고정하고, 단계 글은 스크롤 길이만 만든다(읽기 프로그램은 그대로 읽는다) */
+@media (max-width: 960px) {
+  .scrolly { display: flex; flex-direction: column; }
+  .scrolly-pin {
+    order: -1; z-index: 1; top: calc(var(--bar-h) + .5rem);
+    height: calc(100vh - var(--bar-h) - 1rem);
+    display: flex; flex-direction: column; gap: .9rem; background: var(--ink);
+  }
+  .scrolly-stage { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; max-height: none; }
+  .scrolly-caption {
+    display: block; flex: none; min-height: 7.5em; margin: 0;
+    font-size: .98rem; line-height: 1.75; color: var(--on-ink);
+  }
+  .scrolly-caption .mono { display: block; margin-bottom: .3rem; font-size: .72rem; color: var(--yellow); }
+  .scrolly-caption.is-swap { animation: caption-in .45s var(--ease) both; }
+  .scrolly-steps { position: relative; z-index: 0; }
+  .step { min-height: 65vh; }
+  .step p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @keyframes caption-in { from { opacity: 0; transform: translateY(6px); } }
+}

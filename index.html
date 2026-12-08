@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://twenter1003.github.io; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffffff">
+<title>김태우, T주차시너지파트 업무 보조 포트폴리오</title>
+<meta name="description" content="사람이 만든 결과와 자동화가 만든 결과를 한 줄씩 맞춰 보고, 차이를 나눠 정리해 온 경험과 현장의 기록을 데이터로 바꾼 작업을 모은 포트폴리오입니다.">
+<meta property="og:title" content="김태우, T주차시너지파트 업무 보조 포트폴리오">
+<meta property="og:description" content="기록은 칸에, 차이는 목록에">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/motion.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">김태우</a>
+  <nav aria-label="섹션">
+    <a href="#career"><i>01</i>경력</a>
+    <a href="#check"><i>02</i>검증</a>
+    <a href="#record"><i>03</i>기록</a>
+    <a href="#works"><i>04</i>프로젝트</a>
+  </nav>
+  <a class="bar-link" href="https://github.com/twenter1003">GitHub</a>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ hero -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker" data-reveal><span>PORTFOLIO</span>자동화 결과의 검증과 운영 자료 정리</p>
+    <h1 id="hero-h" class="display"><span>기록은 칸에,</span><span><em class="hl">차이</em>는 목록에.</span></h1>
+    <div class="hero-text" data-reveal>
+      <p class="lead">사람이 만든 결과와 자동화가 만든 결과를 한 줄씩 맞춰 보고, 어긋난 것을 나눠 정리해 왔습니다. 현장에서 하나씩 찾아보던 기록은 바로 찾아 쓸 수 있는 데이터로 바꿨습니다.</p>
+      <p class="who"><b>김태우</b><span>파일러 ML팀 1년 7개월, 지금은 포티투닷에서 자율주행 학습 데이터 가공</span></p>
+    </div>
+  </div>
+
+  <figure class="plate-fig wrap">
+    <div class="plate-stage">
+      <img src="assets/img/plate.png" width="2400" height="1400" fetchpriority="high" alt="연한 회색 바닥에 노란 선으로 그은 주차면 여든 칸이 두 줄씩 마주 보고 있다. 칸마다 번호가 찍혀 있고, 대부분의 칸에는 검은 막대 두 개가 세워져 있다. 세 칸만 검은 원으로 표시되어 있고 옆에 a, b가 적혀 있다. 오른쪽 아래에는 64 / 67이라는 숫자와 노란 밑줄이 있다.">
+    </div>
+    <figcaption><span class="mono">PL. 03 Marked Bays</span>기록 한 건마다 자기 칸에 세우고, 기존 결과와 맞지 않는 칸에만 표시를 남기는 모습을 그린 작업입니다. a는 도구 쪽 오류, b는 데이터나 기준의 차이입니다.</figcaption>
+  </figure>
+
+  <div class="wrap">
+    <div class="sec-h" data-reveal>
+      <span class="sh-no">00</span>
+      <h2 class="sh-title">해 온 일</h2>
+      <span class="sh-note">칸마다 하는 일과 근거</span>
+    </div>
+    <ol class="bays">
+      <li class="bay" data-reveal><a href="#check">
+        <span class="bay-no">001</span>
+        <span class="bay-what">결과물 검증과 차이 정리</span>
+        <span class="bay-why">휴먼 라벨과 LLM 추론 결과를 교차 검증하고, 어긋난 데이터를 라벨 오류와 기준 모호로 나눠 확인</span>
+      </a></li>
+      <li class="bay" data-reveal><a href="#career">
+        <span class="bay-no">002</span>
+        <span class="bay-what">기준 정리와 문서화</span>
+        <span class="bay-why">작업자마다 갈리던 판정 기준을 구체화하고, 헷갈리는 사례를 가이드 예시로 보강</span>
+      </a></li>
+      <li class="bay" data-reveal><a href="#record">
+        <span class="bay-no">003</span>
+        <span class="bay-what">현장 기록의 데이터화</span>
+        <span class="bay-why">엑셀에서 하나씩 찾던 생물 반입 기록과 폐사 일지에 VBA로 저장과 검색 기능 추가</span>
+      </a></li>
+      <li class="bay" data-reveal><a href="#works">
+        <span class="bay-no">004</span>
+        <span class="bay-what">반복 확인의 자동화</span>
+        <span class="bay-why">88문제 전체를 자동으로 점검하는 테스트, 부정확한 문장 57건을 심각도로 기록하고 53건 수정</span>
+      </a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ 01 경력 -->
+<section class="sec" id="career" aria-labelledby="career-h">
+  <div class="wrap">
+    <div class="sec-h" data-reveal>
+      <span class="sh-no">01</span>
+      <h2 class="sh-title" id="career-h">데이터와 현장, 두 자리에서</h2>
+      <span class="sh-note">총 경력 2년 9개월</span>
+    </div>
+
+    <div class="career-grid">
+      <div class="stats">
+        <p class="stat" data-reveal><b><span data-count="120">120</span><small>%</small></b><span>2024년 연간 학습 데이터 구축 목표 대비 달성</span></p>
+        <p class="stat" data-reveal><b><span data-count="1">1</span><small>년</small> <span data-count="7">7</span><small>개월</small></b><span>파일러 ML팀, 데이터 라벨러와 프롬프트 엔지니어</span></p>
+        <p class="stat" data-reveal><b><span data-count="2">2</span><small>년</small> <span data-count="9">9</span><small>개월</small></b><span>정규직 경력 합계, 데이터와 현장 운영</span></p>
+      </div>
+
+      <ol class="lot">
+        <li class="stall" data-reveal>
+          <span class="st-when mono">2026.09 ~ 재직중</span>
+          <h3>포티투닷 <span>데이터 라벨링 아르바이트</span></h3>
+          <p>자율주행 모델 학습 데이터에 바운딩 박스, 세그멘테이션, 3D 큐보이드 가공</p>
+          <span class="st-tag mono">데이터</span>
+        </li>
+        <li class="stall" data-reveal>
+          <span class="st-when mono">2026.01 ~ 2026.08</span>
+          <h3>경포아쿠아리움 <span>생물&amp;시설관리팀 아쿠아리스트</span></h3>
+          <p>해양생물과 생명유지장치 관리, 매일 같은 항목으로 수질을 점검하고 기록, 생물 반입 기록과 폐사 일지에 VBA로 저장과 검색 기능 추가</p>
+          <span class="st-tag mono">현장</span>
+        </li>
+        <li class="stall" data-reveal>
+          <span class="st-when mono">2025.06 ~ 2026.01</span>
+          <h3>안양본동물의료센터 <span>내과 수의테크니션</span></h3>
+          <p>진료 보조와 입원 환자 간호, 입원 환자 상태를 매일 점검하고 기록</p>
+          <span class="st-tag mono">현장</span>
+        </li>
+        <li class="stall is-main" data-reveal>
+          <span class="st-when mono">2023.12 ~ 2025.06</span>
+          <h3>파일러 <span>ML팀 정규직 사원</span></h3>
+          <p>이미지와 텍스트 학습 데이터 라벨링과 검수. 가비지 데이터를 찾아 걸러내고, 모호한 판정 기준을 구체화해 가이드 예시로 보강. 검수 결과를 스프레드시트로 정리해 통계를 내고, 팀 내 담당자들과 검수 기준과 일정을 조율</p>
+          <span class="st-tag mono">데이터</span>
+        </li>
+        <li class="stall" data-reveal>
+          <span class="st-when mono">2023.04 ~ 2023.07</span>
+          <h3>엔씨소프트 <span>데이터 라벨링 아르바이트</span></h3>
+          <p>실제 인물 이미지와 닮도록 캐릭터 생성 파라미터 값을 조절하는 라벨링</p>
+          <span class="st-tag mono">데이터</span>
+        </li>
+        <li class="stall" data-reveal>
+          <span class="st-when mono">2022.09 ~ 2022.12</span>
+          <h3>파밀리데이터 <span>인턴</span></h3>
+          <p>사내 백오피스 권한 관리 모듈 개발, 페어 프로그래밍과 상호 코드 리뷰. 선박 근무자 상태 모니터링 Wear OS 앱을 요구사항 분석부터 구현까지 단독 수행</p>
+          <span class="st-tag mono">개발</span>
+        </li>
+      </ol>
+    </div>
+
+    <p class="gloss" data-reveal><span class="gloss-a">과제마다 데이터의 형태와 기준은 달랐습니다.</span><span class="gloss-b">그래서 기준을 먼저 정확히 정리해야 작업 결과가 맞는다는 것을 배웠습니다. 현장에서는 말로 상태를 알려 주지 않는 생명을 돌보며, 어제와 오늘의 작은 차이를 매일 같은 항목으로 확인했습니다.</span></p>
+  </div>
+</section>
+
+<!-- ============================================================ 02 검증 -->
+<section class="sec sec-ink" id="check" aria-labelledby="check-h">
+  <div class="wrap">
+    <div class="sec-h" data-reveal>
+      <span class="sh-no">02</span>
+      <h2 class="sh-title" id="check-h">차이는 두 칸으로 나눈다</h2>
+      <span class="sh-note">사람의 결과와 자동화의 결과</span>
+    </div>
+
+    <p class="sec-lead">파일러에서 사람이 만든 라벨과 LLM의 추론 결과가 일치하는지 교차 검증하는 로직 개발에 참여했습니다. 어긋난 데이터를 하나씩 보니 LLM이 틀린 경우만 있는 것이 아니었습니다. 사람의 라벨이 틀린 경우도, 기준 자체가 모호해 누가 해도 답이 갈리는 경우도 있었습니다. 그래서 차이는 언제나 두 칸으로 나눠 봅니다. 결과를 만든 쪽의 오류인지, 원천 데이터나 기준의 차이인지.</p>
+
+    <div class="flow" role="img" aria-label="기존 결과와 자동화 결과를 한 줄씩 비교해, 같으면 통과 칸에 두고, 다르면 도구 오류와 데이터, 기준 차이로 나눈 뒤 차이 목록으로 남기는 흐름">
+      <div class="fl-in">
+        <span class="fl-box">기존 결과</span>
+        <span class="fl-box">자동화 결과</span>
+      </div>
+      <span class="fl-arrow" aria-hidden="true"></span>
+      <div class="fl-mid"><span class="fl-box is-strong">한 줄씩 비교</span></div>
+      <span class="fl-arrow" aria-hidden="true"></span>
+      <div class="fl-out">
+        <p class="fl-pass"><i class="dot"></i>같음 <span>통과 칸</span></p>
+        <div class="fl-split">
+          <p class="fl-miss"><i class="ring"></i>다름</p>
+          <div class="fl-branch">
+            <p><b>a</b>도구 오류<span>도구 쪽에서 확인할 항목으로</span></p>
+            <p><b>b</b>데이터, 기준 차이<span>기준과 항목 대응표에 반영할 항목으로</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scrolly" hidden>
+      <ol class="scrolly-steps">
+        <li class="step"><p><span class="mono">01</span>기존 결과와 자동화 도구의 결과가 한 건씩 입구로 들어옵니다. 위 줄은 기존 결과, 아래 줄은 자동화 결과입니다.</p></li>
+        <li class="step"><p><span class="mono">02</span>같은 기준으로 한 줄씩 맞춰 봅니다. 두 결과가 같으면 통과 칸에 세우고, 다른 건만 따로 모읍니다.</p></li>
+        <li class="step"><p><span class="mono">03</span>다른 건은 두 칸으로 나눕니다. a는 도구가 잘못 읽은 경우, b는 원천 데이터나 기준이 달라서 생긴 경우입니다.</p></li>
+        <li class="step"><p><span class="mono">04</span>나눈 차이는 목록으로 남깁니다. a는 도구 쪽에서 확인할 항목, b는 기준과 항목 대응표에 반영할 항목이 되고, 이 목록이 다음 자동화 요구사항의 근거가 됩니다.</p></li>
+      </ol>
+      <div class="scrolly-pin" aria-hidden="true">
+        <div class="scrolly-stage"></div>
+        <p class="scrolly-caption"></p>
+      </div>
+    </div>
+    <p class="note">일하는 방식을 다시 그린 설명도입니다. 실제 회사 데이터나 화면이 아닙니다.</p>
+
+    <!-- 직접 맞춰 보기 -->
+    <div class="try" aria-labelledby="try-h">
+      <div class="try-head">
+        <h3 id="try-h">직접 맞춰 보기</h3>
+        <p>입출차 기록 여섯 줄을 같은 기준으로 비교합니다. 다른 줄은 a와 b 중 어느 칸인지 이유와 함께 표시됩니다.</p>
+      </div>
+      <div class="try-table-wrap">
+        <table class="try-table">
+          <caption class="vh">기존 결과와 자동화 결과 비교 예시</caption>
+          <thead>
+            <tr><th scope="col">번호</th><th scope="col">기존 결과</th><th scope="col">자동화 결과</th><th scope="col">판정</th></tr>
+          </thead>
+          <tbody>
+            <tr data-kind="ok"><td class="mono">01</td><td>12가 3456, 입차 09:02</td><td>12가 3456, 입차 09:02</td><td class="verdict"><span class="v-tag v-ok">같음</span></td></tr>
+            <tr data-kind="a"><td class="mono">02</td><td>56다 1290, 입차 09:31</td><td>56다 129<mark>8</mark>, 입차 09:31</td><td class="verdict"><span class="v-tag v-a">a 도구 오류</span><span class="v-why">번호 끝자리를 다르게 읽음</span></td></tr>
+            <tr data-kind="ok"><td class="mono">03</td><td>34나 7812, 입차 09:15</td><td>34나 7812, 입차 09:15</td><td class="verdict"><span class="v-tag v-ok">같음</span></td></tr>
+            <tr data-kind="b"><td class="mono">04</td><td>78라 4433, 출차 10:47</td><td>78라 4433, 출차 10:47<mark>:38</mark></td><td class="verdict"><span class="v-tag v-b">b 기준 차이</span><span class="v-why">기존은 분까지, 도구는 초까지 기록</span></td></tr>
+            <tr data-kind="ok"><td class="mono">05</td><td>90마 2015, 입차 11:03</td><td>90마 2015, 입차 11:03</td><td class="verdict"><span class="v-tag v-ok">같음</span></td></tr>
+            <tr data-kind="b"><td class="mono">06</td><td>21바 6677, B2 구역</td><td>21바 6677, <mark>지하 2층</mark></td><td class="verdict"><span class="v-tag v-b">b 표기 차이</span><span class="v-why">같은 구역을 다르게 부름, 대응표에 추가</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="try-foot">
+        <button type="button" class="try-btn" data-try-run hidden>한 줄씩 맞춰 보기</button>
+        <p class="try-sum" aria-live="polite"><span class="mono">같음 3</span><span class="mono">a 1</span><span class="mono">b 2</span></p>
+      </div>
+      <p class="note">설명용 예시이며 실제 업무 데이터가 아닙니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 기록 -->
+<section class="sec" id="record" aria-labelledby="record-h">
+  <div class="wrap">
+    <div class="sec-h" data-reveal>
+      <span class="sh-no">03</span>
+      <h2 class="sh-title" id="record-h">기록은 찾아 쓸 수 있어야 한다</h2>
+      <span class="sh-note">현장의 기록을 데이터로</span>
+    </div>
+
+    <div class="records">
+      <article class="rec is-wide" data-reveal aria-labelledby="rec1-h">
+        <p class="mono rec-when">경포아쿠아리움, 2026.01 ~ 2026.08</p>
+        <h3 id="rec1-h">하나씩 찾던 기록에 저장과 검색을</h3>
+        <dl class="tri">
+          <div class="tri-row">
+            <dt>배경 및 문제 정의</dt>
+            <dd>생물 반입 기록과 폐사 일지는 엑셀에 쌓여 있었지만, 필요한 기록을 보려면 하나씩 찾아야 했습니다.</dd>
+          </div>
+          <div class="tri-row">
+            <dt>기능 내용</dt>
+            <dd>VBA로 데이터를 저장하는 기능과 검색 기능을 추가했습니다.</dd>
+          </div>
+          <div class="tri-row">
+            <dt>성과</dt>
+            <dd>필요한 기록을 <b>바로 찾을 수 있게</b> 됐습니다. 기록은 남기는 것만으로 끝나지 않고, 찾아 쓸 수 있게 정리되어야 의미가 있다는 것을 배웠습니다.</dd>
+          </div>
+        </dl>
+        <div class="seek" aria-hidden="true">
+          <div class="seek-col">
+            <span class="mono seek-cap">이전</span>
+            <span class="seek-rows"><i></i><i></i><i></i><i></i><i></i><i class="is-hit"></i><i></i></span>
+          </div>
+          <div class="seek-col">
+            <span class="mono seek-cap">VBA 검색 이후</span>
+            <span class="seek-rows is-after"><i class="is-hit"></i></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="rec" data-reveal aria-labelledby="rec2-h">
+        <p class="mono rec-when">동물병원과 아쿠아리움</p>
+        <h3 id="rec2-h">매일 같은 항목으로</h3>
+        <p>동물병원에서는 입원 환자의 상태를, 아쿠아리움에서는 수질을 매일 같은 항목으로 점검하고 기록했습니다. 어제와 오늘의 작은 차이를 놓치지 않는 것이 가장 중요했습니다.</p>
+        <span class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </article>
+
+      <article class="rec" data-reveal aria-labelledby="rec3-h">
+        <p class="mono rec-when">파밀리데이터 인턴, 2022.09 ~ 2022.12</p>
+        <h3 id="rec3-h">요구사항부터 혼자 끝까지</h3>
+        <p>안드로이드 담당자가 없는 상황에서 선박 근무자 상태 모니터링 Wear OS 앱을 맡아, 요구사항 분석과 인터페이스 설계부터 구현까지 단독으로 했습니다. 공식 문서를 읽어 가며 갤럭시 워치 센서 데이터 수집과 앱 간 데이터 전송을 구현했습니다.</p>
+      </article>
+    </div>
+
+    <p class="gloss" data-reveal><span class="gloss-a">Excel(VBA), Python, SQL, Label Studio</span><span class="gloss-b">데이터분석 준전문가(ADsP) 자격과 함께, 데이터를 숫자로 확인하는 일에 익숙합니다.</span></p>
+  </div>
+</section>
+
+<!-- ============================================================ 04 프로젝트 -->
+<section class="sec sec-pave" id="works" aria-labelledby="works-h">
+  <div class="wrap">
+    <div class="sec-h" data-reveal>
+      <span class="sh-no">04</span>
+      <h2 class="sh-title" id="works-h">한 번 찾은 오류는 점검으로 남긴다</h2>
+      <span class="sh-note">직접 만든 학습 웹 두 개</span>
+    </div>
+
+    <article class="work" aria-labelledby="algo-h">
+      <div class="work-text">
+        <p class="mono work-when">2026.10 &nbsp;AlgoMotion</p>
+        <h3 id="algo-h">코딩테스트 풀이를 움직이는 그림으로 보여 주는 학습 웹</h3>
+        <dl class="tri">
+          <div class="tri-row" data-reveal>
+            <dt>배경 및 문제 정의</dt>
+            <dd><p>정답 코드만 읽어서는 어느 지점에서 오답이 생기는지 보기 어렵습니다. 풀이가 실행되는 과정을 그림으로 보여 주려고 만들었습니다.</p></dd>
+          </div>
+          <div class="tri-row" data-reveal>
+            <dt>기능 내용</dt>
+            <dd><ul class="feat">
+              <li><b>88문제</b>문제마다 실행 중인 코드 줄과 그림을 함께 보여 줌</li>
+              <li><b>코드와 그림 자동 점검</b>88문제 전체의 코드 줄과 그림이 맞는지 자동으로 점검하는 테스트</li>
+            </ul></dd>
+          </div>
+          <div class="tri-row" data-reveal>
+            <dt>성과</dt>
+            <dd>
+              <p>써 본 사람에게서 &ldquo;실행 중인 코드 줄과 그림이 맞지 않는다&rdquo;는 피드백을 받고 원인을 고친 뒤, <b>88문제 전체를 자동 점검 대상으로 묶어</b> 같은 문제가 다시 생기지 않게 했습니다.</p>
+              <div class="cells" data-reveal aria-label="88문제 모두 자동 점검 대상">
+                <span class="cells-grid" data-cells="88" data-done="88" aria-hidden="true"></span>
+                <span class="cells-cap mono">88 / 88 자동 점검</span>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div class="win" id="win-algo" aria-label="AlgoMotion 창">
+        <span class="trap" data-trap="start" tabindex="-1"></span>
+        <div class="win-bar">
+          <span class="win-addr">twenter1003.github.io/algomotion</span>
+          <a class="win-tab" href="https://twenter1003.github.io/algomotion/#/" target="_blank" rel="noopener">새 탭에서 열기</a>
+          <button type="button" class="win-close" data-close>닫기</button>
+        </div>
+        <div class="win-body">
+          <img class="win-shot" src="assets/img/algo-problem.png" width="1440" height="900" alt="AlgoMotion 문제 화면. 풀이 코드와 실행 과정을 그린 그림이 나란히 놓여 있다." loading="lazy">
+          <iframe data-src="https://twenter1003.github.io/algomotion/#/" title="AlgoMotion 실제 사이트" tabindex="-1"></iframe>
+          <button type="button" class="win-cover" data-open="win-algo"><span class="cover-btn">창 열고 직접 써 보기</span></button>
+        </div>
+        <span class="trap" data-trap="end" tabindex="-1"></span>
+      </div>
+    </article>
+
+    <article class="work is-flip" aria-labelledby="de-h">
+      <div class="work-text">
+        <p class="mono work-when">2026.10 &nbsp;Data Engineering A to Z</p>
+        <h3 id="de-h">비전공자를 위한 데이터 엔지니어링 입문 과정</h3>
+        <dl class="tri">
+          <div class="tri-row" data-reveal>
+            <dt>배경 및 문제 정의</dt>
+            <dd><p>처음 배우는 사람이 읽는 글이라, 문장 하나가 부정확하면 개념 전체를 잘못 이해하게 됩니다. 완성한 뒤 내용을 처음부터 다시 확인해야 했습니다.</p></dd>
+          </div>
+          <div class="tri-row" data-reveal>
+            <dt>기능 내용</dt>
+            <dd><ul class="feat">
+              <li><b>12개 장</b>데이터 엔지니어링 입문 내용을 장별로 나눔</li>
+              <li><b>심각도 기록</b>부정확한 문장을 높음, 중간, 낮음으로 나눠 기록</li>
+            </ul></dd>
+          </div>
+          <div class="tri-row" data-reveal>
+            <dt>성과</dt>
+            <dd>
+              <p>전체 12개 장을 다시 읽으며 <b>부정확한 문장 57건을 심각도로 나눠 기록하고 53건을 고쳤습니다.</b></p>
+              <div class="cells" data-reveal aria-label="부정확한 문장 57건 중 53건 수정">
+                <span class="cells-grid" data-cells="57" data-done="53" aria-hidden="true"></span>
+                <span class="cells-cap mono">53 / 57 수정</span>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div class="win" id="win-de" aria-label="Data Engineering A to Z 창">
+        <span class="trap" data-trap="start" tabindex="-1"></span>
+        <div class="win-bar">
+          <span class="win-addr">twenter1003.github.io/DE_web</span>
+          <a class="win-tab" href="https://twenter1003.github.io/DE_web/" target="_blank" rel="noopener">새 탭에서 열기</a>
+          <button type="button" class="win-close" data-close>닫기</button>
+        </div>
+        <div class="win-body">
+          <img class="win-shot" src="assets/img/de-hero.png" width="1440" height="900" alt="Data Engineering A to Z 첫 화면." loading="lazy">
+          <iframe data-src="https://twenter1003.github.io/DE_web/" title="Data Engineering A to Z 실제 사이트" tabindex="-1"></iframe>
+          <button type="button" class="win-cover" data-open="win-de"><span class="cover-btn">창 열고 직접 써 보기</span></button>
+        </div>
+        <span class="trap" data-trap="end" tabindex="-1"></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="close-p">현장의 절차는 문서로,<br>자동화의 결과는 검증된 숫자로.</p>
+    <p class="close-links"><a href="https://github.com/twenter1003">GitHub</a></p>
+    <p class="foot mono">김태우, 2026</p>
+  </div>
+</footer>
+
+<div class="scrim" data-close aria-hidden="true"></div>
+<script src="assets/main.js" defer></script>
+<script src="assets/motion.js" defer></script>
+</body>
+</html>
