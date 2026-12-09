@@ -1,4 +1,4 @@
-/* T주차시너지파트 포트폴리오: 점검 칸, 직접 맞춰 보기, 실제 앱을 여는 창, 현재 섹션 표시. */
+/* T주차시너지파트 포트폴리오: 점검 칸, 실제 앱을 여는 창, 현재 섹션 표시. */
 (() => {
   "use strict";
 
@@ -19,54 +19,6 @@
       }
       grid.replaceChildren(frag);
     });
-  }
-
-
-  /* 직접 맞춰 보기: 버튼을 누르면 한 줄씩 짚어 가며 판정을 보여 준다. 판정 글은 처음부터 문서에 있다. */
-  const TRY_STEP_MS = 650;
-
-  function initTry() {
-    const box = document.querySelector(".try");
-    const btn = box && box.querySelector("[data-try-run]");
-    if (!box || !btn) return;
-    const rows = Array.from(box.querySelectorAll("tbody tr"));
-    let timer = null;
-
-    const reset = () => {
-      clearTimeout(timer);
-      rows.forEach((row) => row.classList.remove("is-now", "is-done"));
-      box.classList.add("is-ready");
-    };
-    const reveal = (row) => {
-      row.querySelectorAll(".verdict > *").forEach((el) => { el.style.opacity = "1"; });
-    };
-    const finish = () => {
-      rows.forEach((row) => row.classList.remove("is-now"));
-      box.classList.remove("is-ready");
-      rows.forEach((row) => row.querySelectorAll(".verdict > *").forEach((el) => { el.style.opacity = ""; }));
-      btn.textContent = "다시 맞춰 보기";
-      btn.disabled = false;
-    };
-    const run = () => {
-      reset();
-      rows.forEach((row) => row.querySelectorAll(".verdict > *").forEach((el) => { el.style.opacity = ""; }));
-      btn.disabled = true;
-      if (reduceMotion.matches) { rows.forEach(reveal); finish(); return; }
-      let k = 0;
-      const next = () => {
-        rows.forEach((row) => row.classList.remove("is-now"));
-        if (k >= rows.length) { finish(); return; }
-        rows[k].classList.add("is-now");
-        reveal(rows[k]);
-        k += 1;
-        timer = setTimeout(next, TRY_STEP_MS);
-      };
-      next();
-    };
-
-    btn.hidden = false;
-    box.classList.add("is-ready");
-    btn.addEventListener("click", run);
   }
 
   /* 창: 누르면 화면 가득 커지고, 그때 처음 실제 앱을 불러온다. */
@@ -184,7 +136,6 @@
   }
 
   initCells();
-  initTry();
   initWindows();
   initReveal();
   initNav();
